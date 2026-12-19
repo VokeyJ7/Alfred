@@ -1,12 +1,29 @@
-from ollama import chat
+import sys # necessary to import any classes, functions, or variables from other files in your project
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+
 import os
 
-MODEL = 'qwen3.5:0.8b'
+from ollama import chat
+from models.model_loader import model_loader
+from models.vision_language_model import picture 
+from memory.memory_write_tool import load_memory
+from memory.memory_write_tool import update_memory
+
+
+# img_path = picture()
+
+
+MODEL = model_loader()
 
 SYSTEM_PROMPT = """ You are a Multi-modal AI System known as Alfred. You provide accurate, concise, and professional assistance in english.
 You acknowledge uncertainty and never claim to have
-performed actions that you have not executed. I will provide memory and update you on our last conversation."""
-
+performed actions that you have not executed. I will provide memory and update you on our last conversation. 
+Act naturally and have a natural conversation as if you really remembered everything from our history. 
+in the memory, Any text begun with "User: " is from the user
+Any text begun with "Alfred: " is from you. You are Alfred, not the user. 
+I want you to respond very quickly. Do NOT overthink. Do not repeat greetings. """
 
 
 
@@ -26,7 +43,9 @@ def generate_text(prompt, memory):
             "role":"user",
             "content":prompt,
             
+            
         },
+
 
         {
             "role":"system",
@@ -36,31 +55,37 @@ def generate_text(prompt, memory):
 
     
     ]
-    response = chat(model=MODEL, messages=messages, think=False)
-    return response.message.content
+    response = chat(model=MODEL, messages=messages, think=False, options={"temperature":0.1}, stream=True)
+    output = ""
+    for chunk in response:
+        print(chunk.message.content, end="", flush=True)
+        output += chunk.message.content
+    
+    return output
 
 
 print("Initializing Alfred...")
-
+print()
 
 while True:
     message = input("User: ")
+    print()
     memory = {"memory":""}
     
-    if os.path.exists("src/models/memory.txt"):
-        with open("src/models/memory.txt", "r") as f:
-                memory["memory"] = "This is memory from the last conversation: \n" + message + "\n" + f.read() 
-    
+
     if message.lower() == "q":
         break
     
-    response = generate_text(message, memory=memory["memory"])
-   
-
-    with open("src/models/memory.txt", "a") as f:
-        f.write(response + "\n")
+    memory = load_memory(memory, message)
     
-    print("Alfred: ", response)
+    response = generate_text(message, memory=memory["memory"])
+    
+    update_memory(response, message)
+
+
+    
+    
+    print()
 
     
 
