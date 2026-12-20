@@ -1,6 +1,8 @@
 from pathlib import Path
 
-MEMORY_FILE = Path(__file__).resolve().parent / "memory.txt" # helps resolve file not found issue
+
+
+# MEMORY_FILE = Path(__file__).resolve().parent / "memory.txt" # helps resolve file not found issue
 
 # • __file__: A built-in Python variable that automatically holds the exact location of whichever script that line of code is written inside.
 # • Path(...): A tool from Python's pathlib library that turns plain text into a smart folder/file address that works on Windows, Mac, and Linux.
@@ -9,7 +11,8 @@ MEMORY_FILE = Path(__file__).resolve().parent / "memory.txt" # helps resolve fil
 
 import os 
 
-def load_memory(memory, message):
+def load_memory(memory, message, memory_name):
+    MEMORY_FILE = Path(__file__).resolve().parent / f"{memory_name}.txt"
     message = "User: " + message
     if os.path.exists(MEMORY_FILE):
         with open(MEMORY_FILE, "r") as f:
@@ -27,7 +30,8 @@ def load_memory(memory, message):
 
 
 
-def update_memory(response, message):
+def update_memory(response, message, memory_name):
+    MEMORY_FILE = Path(__file__).resolve().parent / f"{memory_name}.txt"
     message = "User: " + message
     response = "\n" + "Alfred: " + response
     with open(MEMORY_FILE, "a", encoding='utf8') as f:

@@ -7,7 +7,6 @@ import os
 
 from ollama import chat
 from models.model_loader import model_loader
-from models.vision_language_model import picture 
 from memory.memory_write_tool import load_memory
 from memory.memory_write_tool import update_memory
 
@@ -67,6 +66,13 @@ def generate_text(prompt, memory):
 print("Initializing Alfred...")
 print()
 
+# a similar loop will be used in the main.py file but it will run functions like
+# memory and input must be explicitly defined like below
+# vision_model(), language_model(), task_agent() -> can do many tasks wrapped in functions
+# task ideas
+# 1. cool API interaction (search, reminder, or automation)
+# 2. Image generation
+# 3. Code generation and Sandbox 
 while True:
     message = input("User: ")
     print()
@@ -76,11 +82,11 @@ while True:
     if message.lower() == "q":
         break
     
-    memory = load_memory(memory, message)
+    memory = load_memory(memory, message, memory_name="language")
     
     response = generate_text(message, memory=memory["memory"])
     
-    update_memory(response, message)
+    update_memory(response, message, memory_name="language")
 
 
     
