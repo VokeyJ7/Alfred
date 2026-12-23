@@ -1,11 +1,15 @@
 from ultralytics import YOLO
 import cv2 as cv
+import sys
 from pathlib import Path
 from ollama import chat
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
 IMAGE_FILE = Path(__file__).resolve().parent / "output.png" 
 MEMORY_FILE = Path(__file__).resolve().parent / "vison_memory.txt"
 
 from models.model_loader import model_loader
+from memory.memory_write_tool import load_memory, update_memory
 MODEL = model_loader()
 
 SYSTEM_PROMPT = """
@@ -44,7 +48,7 @@ def picture():
 
         cv.imshow("Camera Frame", frame)
         
-        key = cv.waitKey(1) & 0xFF # only define the wait key once per loop or it will slow the 
+        key = cv.waitKey(1) & 0xFF # only define the wait key once per loop or it will slow the loop down
         if key == ord('c'):
             cv.imwrite(IMAGE_FILE, frame)
             print("image captured")
@@ -58,7 +62,7 @@ def picture():
 
     return IMAGE_FILE
 
-def vision_mode(memory):
+def vision_mode(prompt, memory):
     IMAGE_FILE = picture()
     messages = [
     
@@ -69,8 +73,8 @@ def vision_mode(memory):
     },
     {
         "role":"user",
-        "content":"Describe what you see in this image. Be Concise.",
-        "image":[IMAGE_FILE]
+        "content":"Describe what you see in this image. Be Concise." + prompt,
+        "images":[IMAGE_FILE]
         
         
     },
@@ -91,3 +95,23 @@ def vision_mode(memory):
         output += chunk.message.content
     
     return output
+
+while True:
+    prompt = input("User: ")
+    print()
+    memory = {"memory":""}
+    
+
+    if prompt.lower() == "q":
+        break
+    
+    memory = load_memory(memory, prompt, memory_name="vision", k=3)
+    
+    response = vision_mode(prompt=prompt, memory=memory["memory"])
+    
+    update_memory(response, prompt, memory_name="language")
+
+
+    
+    
+    print()

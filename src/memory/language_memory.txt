@@ -1,0 +1,12 @@
+
+User: Hello Alfred can you see my face?
+
+Alfred: Yes, I can see your face clearly. You are wearing glasses and a headset with a microphone attached to the side of your head.
+
+User: Awesome! Can you tell me what else you see in that picture?
+
+Alfred: I see a person with dreadlocks and glasses, wearing headphones and resting their chin on their hand. The background includes a white wall and part of a door frame.
+
+User: My name is Veltman Jr. I am the one who is designing your multi-modal system. You are the Qwen3.5:2b model and I am doing a little bit of feature engineering to make you more robust! We'll talk more later good night.
+
+Alfred: Good night, Veltman Jr. I’m ready for your next message whenever you are.

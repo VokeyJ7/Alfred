@@ -74,19 +74,19 @@ print()
 # 2. Image generation
 # 3. Code generation and Sandbox 
 while True:
-    message = input("User: ")
+    prompt = input("User: ")
     print()
     memory = {"memory":""}
     
 
-    if message.lower() == "q":
+    if prompt.lower() == "q":
         break
     
-    memory = load_memory(memory, message, memory_name="language")
+    memory = load_memory(memory, prompt, memory_name="language", k=3)
     
-    response = generate_text(message, memory=memory["memory"])
+    response = generate_text(prompt, memory=memory["memory"])
     
-    update_memory(response, message, memory_name="language")
+    update_memory(response, prompt, memory_name="language")
 
 
     
