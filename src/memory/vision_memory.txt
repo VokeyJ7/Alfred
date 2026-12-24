@@ -1,1 +1,0 @@
-This is the beginning of the memory. All memory will be stored in this file.
