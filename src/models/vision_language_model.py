@@ -63,6 +63,7 @@ def picture():
     return IMAGE_FILE
 
 def vision_mode(prompt, memory):
+    IMAGE_FILE = ""
     IMAGE_FILE = picture()
     messages = [
     
