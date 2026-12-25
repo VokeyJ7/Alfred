@@ -13,3 +13,4 @@ __pycache__/
 # Alfred memory and captured images
 src/memory/*_memory.txt
 src/models/*.png
+src/memory/debug/
