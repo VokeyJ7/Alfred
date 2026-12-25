@@ -109,7 +109,7 @@ while True:
     
     response = vision_mode(prompt=prompt, memory=memory["memory"])
     
-    update_memory(response, prompt, memory_name="language")
+    update_memory(response, prompt, memory_name="vision")
 
 
     

@@ -31,7 +31,7 @@ def load_memory(memory, prompt, memory_name, k):
     prompt = "User: " + prompt
     if os.path.exists(MEMORY_FILE):
 
-        with open(MEMORY_FILE, "r") as f:
+        with open(MEMORY_FILE, "r", encoding='utf8') as f:
             records = []
             scores = []
             q = np.array(model.encode(prompt), dtype=np.float32)
